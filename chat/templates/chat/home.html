@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications</title>
+</head>
+<body>
+<h1>Notification Test</h1>
+<h2>Notifications</h2>
+<ul>
+    {% for n in notifications %}
+    <li>{{ n.message }} ({{ n.created_at }})</li>
+    {% empty %}
+    <li>No notifications yet.</li>
+    {% endfor %}
+</ul>
+
+
+
+<script>
+    const socket = new WebSocket("ws://127.0.0.1:8000/ws/notifications/");
+
+    socket.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+        console.log("Notification:", data.message);
+        alert("📢 " + data.message);
+    };
+</script>
+</body>
+</html>
