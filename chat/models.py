@@ -21,3 +21,16 @@ class Message(models.Model):
     class Meta:
         ordering = ["-timestamp"]
 
+class Friendship(models.Model):
+    from_user = models.ForeignKey(User, related_name="friendships_sent", on_delete=models.CASCADE)
+    to_user = models.ForeignKey(User, related_name="friendships_received", on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    accepted = models.BooleanField(default=False)  # request accept hui ya nahi
+
+    class Meta:
+        unique_together = ('from_user', 'to_user')  # duplicate requests na ho
+
+    def __str__(self):
+        status = "Friends" if self.accepted else "Pending"
+        return f"{self.from_user.username} → {self.to_user.username} ({status})"
+

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Notification, Message
+from .models import Notification, Message, Friendship
 
 # Notification normal register
 admin.site.register(Notification)
@@ -11,3 +11,4 @@ class MessageAdmin(admin.ModelAdmin):
     list_filter = ('timestamp',)  # right side filter
 
 admin.site.register(Message, MessageAdmin)
+admin.site.register(Friendship)
